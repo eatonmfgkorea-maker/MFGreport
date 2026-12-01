@@ -18,7 +18,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MFG Report V210S</title>
+  <title>MFG Report V211S</title>
   <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js" crossorigin></script>
   <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -451,7 +451,7 @@ const {
   useState,
   useMemo
 } = React;
-const VERSION_NOTES = [{ v: 'V210S', d: '2026-11-26', items: ['FTIV: 코일저항 불량은 PLC 조회화면 기준으로 — 코일저항 뒤 검사(하우징 리크)까지 진행된 불량은 PLC 가 코일저항 합격으로 본 것이라 OPR 등 실제 원인으로 분류(11월 PLC 상한이 13.0 보다 높아져 OPR 불량이 코일저항으로 잡히던 것 수정)'] }, { v: 'V209S', d: '2026-11-24', items: ['FTIV: 같은 검사가 두 번 저장된 기록(시각·MARKING·양불·팔레트 모두 같음)은 하나만 계산 — 두 번째가 재작업 불량으로 잡히던 것 수정'] }, { v: 'V208S', d: '2026-11-24', items: ['FTIV: 불량 원인은 코일조립·코일저항·하우징리크·OPR·OVR·프레셔드롭 6가지만(스프링압력·폴조립 판정 제거 — 스프링 2차 5.8 초과로 잘못 잡히던 OPR 불량 바로잡음)', 'FTIV 현황판 불량 칸 6칸: 총불량·OPR·OVR·코일조립·코일저항·기타(프레셔드롭·하우징리크), 작업시간·누적수량 칸 좁힘', '바뀐 원인 판정은 FTIV 데이터를 다시 올릴 때 반영'] }, { v: 'V207S', d: '2026-11-24', items: ['Lot & FTFR 엑셀(QPRM): UCC·GM11.5 등 파일을 열 때 «내용에 문제가 있습니다» 복구 창이 뜨던 것 수정', 'Lot & FTFR 엑셀의 생산일이 하루 전 날짜로 들어가던 것 수정'] }, { v: 'V206S', d: '2026-11-20', items: ['FTIV 현황판: 재작업분을 ( ) 로 표기 - 누적수량 49(2) 는 재작업해서 나온 양품 2개 포함, 불량 20(10) 은 재작업했는데 또 불량 난 10개 포함. 불량률은 전체 검사(최초+재작업) 대비', '기존에 올린 FTIV 데이터는 다시 올려야 재작업 불량 ( ) 가 나옴'] }, { v: 'V205S', d: '2026-11-20', items: ['FTIV 현황판: 설정 버튼 추가 - 인원(1~3명)·정시/잔업별로 시간대 최소·최대 수량과 총수량을 미리 넣어 두면 인원과 정시/잔업을 고를 때 계획 칸에 자동으로 들어감'] }, { v: 'V204S', d: '2026-11-20', items: ['FTIV 현황판: 양품(실적·누적) 숫자를 누르면 그 시간대에 양품이 된 LOT 목록 표시(최초 양품·재검사 양품·이전 대기품 재작업 구분, LOT 누르면 검사 이력)', 'FTIV 조 구분: 조가 끝난 뒤 15분(08:15 · 20:15)까지의 검사 기록은 앞 조로 집계, 그 안에 새 조 MARKING 이 처음 찍히면 그때부터 새 조 — 교대 직전 재검사가 다음 조 재작업으로 잡히던 문제 수정. 이미 저장된 집계는 다음 «PLC 엑셀 추가»·현황판 PC 파일 올리기 때 다시 계산됨'] }, { v: 'V203S', d: '2026-11-20', items: ['FTIV 현황판 날짜 옆 ◀ ▶ 버튼이 한 조씩 이동 — 20일 주간 → 20일 야간 → 21일 주간 → 21일 야간 순서'] }, { v: 'V202S', d: '2026-11-20', items: ['FTIV 현황판 작업자 이름은 그 날·그 조에 넣은 것만 표시 — 다음 날이나 야간으로 넘어가면 빈칸에서 시작(인원수 칸 수와 계획은 그대로 이어짐)'] }, { v: 'V201S', d: '2026-11-20', items: ['FTIV 현황판 Part No 칸 이름(OP50·OP10) 입력 중 Tab 을 누르면 바로 아래 이름 칸으로 이동(Shift+Tab 은 위로)'] }, { v: 'V200S', d: '2026-11-19', items: ['FTIV 현황판 비가동 입력창의 시작·종료 시각을 24시간제로 — 오전/오후 고르지 않고 13:30 처럼 바로 입력(1330 · 830 처럼 숫자만 쳐도 13:30 · 08:30 으로 맞춤)'] }, { v: 'V199S', d: '2026-11-19', items: ['FTIV 현황판을 현황판 PC(USB_현황판 board.html)와 같은 최신 양식으로 교체 — 작업자·시간대별 담당·비가동 입력 등 그대로', '현황판 수기 입력은 서버에 공유 저장(지우기 포함), ftiv_manual.txt·ftiv_db_cache.txt 올리기는 그대로'] }, { v: 'V198S', d: '2026-11-19', items: ['조직도: 조장 아래 인원 카드에는 메일 줄을 표시하지 않음'] }, { v: 'V197S', d: '2026-11-18', items: ['조직도 육아휴직: 인원 정보에 육아휴직 시작·종료일 — 기간 중에는 조직도·인원수에서 빠지고 아래 «육아휴직» 칸에 따로 표시, 종료일이 지나면 자동 복귀(하위 인원도 원래대로)', '명단 엑셀에 «육아휴직 시작»·«육아휴직 종료» 열 추가'] }, { v: 'V196S', d: '2026-11-17', items: ['조직도 순서: 같은 상위·부서 안에서 정규직 → 촉탁직 → 협력직 순, 같은 고용형태 안에서는 입사일이 빠른 순'] }, { v: 'V195S', d: '2026-11-17', items: ['FTIV PLC 데이터 저장이 서버 오류로 실패하면 자동으로 4번까지 다시 보냄, 실패 문구를 알기 쉽게'] }, { v: 'V194S', d: '2026-11-17', items: ['FTIV «PLC 데이터 올리기»: 현황판 PC 의 ftiv_db_cache.txt(PLC 기록)와 ftiv_manual.txt(작업자·계획·비가동 입력)를 올리면 반영 — 두 파일을 같이 골라도 됨, PLC 엑셀도 그대로 가능', 'FTIV 현황판의 작업자·계획·비가동·서명 입력을 서버에 저장해 로그인한 사람 모두 같은 내용을 봄 (전에는 입력한 PC 에서만 보였음)'] }, { v: 'V193S', d: '2026-11-17', items: ['조직도: 인원 정보에 «퇴사일» — 퇴사일이 되면 조직도·인원수에서 빠지고 맨 아래 «퇴사자» 목록(접었다 펴기)으로, 하위 인원은 위 사람에게 붙음', '퇴사자 목록: 이름·직급·부서·직책·입사일·퇴사일·근속, 누르면 정보·면담기록 보기, 퇴사일을 지우면 조직도로 복귀', '명단 엑셀에 «퇴사일» 열 추가(빈칸이면 기존 유지)'] }, { v: 'V192S', d: '2026-11-11', items: ['조직도 맨 왼쪽 «생일자» — 월을 누르면 그 달 생일자(날짜순, 월/일·이름·부서), 이름을 누르면 인원 정보'] }, { v: 'V191S', d: '2026-11-11', items: ['조직도 면담기록을 가운데 큰 창으로 — 왼쪽 쓰기(내용 칸 크게), 오른쪽 기록 목록'] }, { v: 'V190S', d: '2026-11-11', items: ['조직도: 인원 정보 창에 «면담기록» — 날짜·내용·첨부파일(25MB, 10개까지) 저장, 고치기·지우기는 쓴 사람/관리자', '면담기록은 로그인한 사람 누구나 쓰고, 읽기는 관리자가 «면담 열람 권한»에서 사람별로 정해 둔 대로만 (서버에서 거름, 쓴 사람은 자기 글을 봄)', '조직도 새 인원 ID 는 지운 사람 번호를 다시 쓰지 않음'] }, {
+const VERSION_NOTES = [{ v: 'V211S', d: '2026-12-02', items: ['Lot & FTFR › FE › UCC: 아이템 버튼으로 골라서 보기(여러 개 선택 가능, «전체»로 되돌리기) — 표·합계·엑셀이 고른 아이템 기준으로 바뀜', '아이템을 고르면 모듈 양품은 그날 UCC 양품 비율로 나눈 값으로 표시(입력은 «전체»에서)'] }, { v: 'V210S', d: '2026-11-26', items: ['FTIV: 코일저항 불량은 PLC 조회화면 기준으로 — 코일저항 뒤 검사(하우징 리크)까지 진행된 불량은 PLC 가 코일저항 합격으로 본 것이라 OPR 등 실제 원인으로 분류(11월 PLC 상한이 13.0 보다 높아져 OPR 불량이 코일저항으로 잡히던 것 수정)'] }, { v: 'V209S', d: '2026-11-24', items: ['FTIV: 같은 검사가 두 번 저장된 기록(시각·MARKING·양불·팔레트 모두 같음)은 하나만 계산 — 두 번째가 재작업 불량으로 잡히던 것 수정'] }, { v: 'V208S', d: '2026-11-24', items: ['FTIV: 불량 원인은 코일조립·코일저항·하우징리크·OPR·OVR·프레셔드롭 6가지만(스프링압력·폴조립 판정 제거 — 스프링 2차 5.8 초과로 잘못 잡히던 OPR 불량 바로잡음)', 'FTIV 현황판 불량 칸 6칸: 총불량·OPR·OVR·코일조립·코일저항·기타(프레셔드롭·하우징리크), 작업시간·누적수량 칸 좁힘', '바뀐 원인 판정은 FTIV 데이터를 다시 올릴 때 반영'] }, { v: 'V207S', d: '2026-11-24', items: ['Lot & FTFR 엑셀(QPRM): UCC·GM11.5 등 파일을 열 때 «내용에 문제가 있습니다» 복구 창이 뜨던 것 수정', 'Lot & FTFR 엑셀의 생산일이 하루 전 날짜로 들어가던 것 수정'] }, { v: 'V206S', d: '2026-11-20', items: ['FTIV 현황판: 재작업분을 ( ) 로 표기 - 누적수량 49(2) 는 재작업해서 나온 양품 2개 포함, 불량 20(10) 은 재작업했는데 또 불량 난 10개 포함. 불량률은 전체 검사(최초+재작업) 대비', '기존에 올린 FTIV 데이터는 다시 올려야 재작업 불량 ( ) 가 나옴'] }, { v: 'V205S', d: '2026-11-20', items: ['FTIV 현황판: 설정 버튼 추가 - 인원(1~3명)·정시/잔업별로 시간대 최소·최대 수량과 총수량을 미리 넣어 두면 인원과 정시/잔업을 고를 때 계획 칸에 자동으로 들어감'] }, { v: 'V204S', d: '2026-11-20', items: ['FTIV 현황판: 양품(실적·누적) 숫자를 누르면 그 시간대에 양품이 된 LOT 목록 표시(최초 양품·재검사 양품·이전 대기품 재작업 구분, LOT 누르면 검사 이력)', 'FTIV 조 구분: 조가 끝난 뒤 15분(08:15 · 20:15)까지의 검사 기록은 앞 조로 집계, 그 안에 새 조 MARKING 이 처음 찍히면 그때부터 새 조 — 교대 직전 재검사가 다음 조 재작업으로 잡히던 문제 수정. 이미 저장된 집계는 다음 «PLC 엑셀 추가»·현황판 PC 파일 올리기 때 다시 계산됨'] }, { v: 'V203S', d: '2026-11-20', items: ['FTIV 현황판 날짜 옆 ◀ ▶ 버튼이 한 조씩 이동 — 20일 주간 → 20일 야간 → 21일 주간 → 21일 야간 순서'] }, { v: 'V202S', d: '2026-11-20', items: ['FTIV 현황판 작업자 이름은 그 날·그 조에 넣은 것만 표시 — 다음 날이나 야간으로 넘어가면 빈칸에서 시작(인원수 칸 수와 계획은 그대로 이어짐)'] }, { v: 'V201S', d: '2026-11-20', items: ['FTIV 현황판 Part No 칸 이름(OP50·OP10) 입력 중 Tab 을 누르면 바로 아래 이름 칸으로 이동(Shift+Tab 은 위로)'] }, { v: 'V200S', d: '2026-11-19', items: ['FTIV 현황판 비가동 입력창의 시작·종료 시각을 24시간제로 — 오전/오후 고르지 않고 13:30 처럼 바로 입력(1330 · 830 처럼 숫자만 쳐도 13:30 · 08:30 으로 맞춤)'] }, { v: 'V199S', d: '2026-11-19', items: ['FTIV 현황판을 현황판 PC(USB_현황판 board.html)와 같은 최신 양식으로 교체 — 작업자·시간대별 담당·비가동 입력 등 그대로', '현황판 수기 입력은 서버에 공유 저장(지우기 포함), ftiv_manual.txt·ftiv_db_cache.txt 올리기는 그대로'] }, { v: 'V198S', d: '2026-11-19', items: ['조직도: 조장 아래 인원 카드에는 메일 줄을 표시하지 않음'] }, { v: 'V197S', d: '2026-11-18', items: ['조직도 육아휴직: 인원 정보에 육아휴직 시작·종료일 — 기간 중에는 조직도·인원수에서 빠지고 아래 «육아휴직» 칸에 따로 표시, 종료일이 지나면 자동 복귀(하위 인원도 원래대로)', '명단 엑셀에 «육아휴직 시작»·«육아휴직 종료» 열 추가'] }, { v: 'V196S', d: '2026-11-17', items: ['조직도 순서: 같은 상위·부서 안에서 정규직 → 촉탁직 → 협력직 순, 같은 고용형태 안에서는 입사일이 빠른 순'] }, { v: 'V195S', d: '2026-11-17', items: ['FTIV PLC 데이터 저장이 서버 오류로 실패하면 자동으로 4번까지 다시 보냄, 실패 문구를 알기 쉽게'] }, { v: 'V194S', d: '2026-11-17', items: ['FTIV «PLC 데이터 올리기»: 현황판 PC 의 ftiv_db_cache.txt(PLC 기록)와 ftiv_manual.txt(작업자·계획·비가동 입력)를 올리면 반영 — 두 파일을 같이 골라도 됨, PLC 엑셀도 그대로 가능', 'FTIV 현황판의 작업자·계획·비가동·서명 입력을 서버에 저장해 로그인한 사람 모두 같은 내용을 봄 (전에는 입력한 PC 에서만 보였음)'] }, { v: 'V193S', d: '2026-11-17', items: ['조직도: 인원 정보에 «퇴사일» — 퇴사일이 되면 조직도·인원수에서 빠지고 맨 아래 «퇴사자» 목록(접었다 펴기)으로, 하위 인원은 위 사람에게 붙음', '퇴사자 목록: 이름·직급·부서·직책·입사일·퇴사일·근속, 누르면 정보·면담기록 보기, 퇴사일을 지우면 조직도로 복귀', '명단 엑셀에 «퇴사일» 열 추가(빈칸이면 기존 유지)'] }, { v: 'V192S', d: '2026-11-11', items: ['조직도 맨 왼쪽 «생일자» — 월을 누르면 그 달 생일자(날짜순, 월/일·이름·부서), 이름을 누르면 인원 정보'] }, { v: 'V191S', d: '2026-11-11', items: ['조직도 면담기록을 가운데 큰 창으로 — 왼쪽 쓰기(내용 칸 크게), 오른쪽 기록 목록'] }, { v: 'V190S', d: '2026-11-11', items: ['조직도: 인원 정보 창에 «면담기록» — 날짜·내용·첨부파일(25MB, 10개까지) 저장, 고치기·지우기는 쓴 사람/관리자', '면담기록은 로그인한 사람 누구나 쓰고, 읽기는 관리자가 «면담 열람 권한»에서 사람별로 정해 둔 대로만 (서버에서 거름, 쓴 사람은 자기 글을 봄)', '조직도 새 인원 ID 는 지운 사람 번호를 다시 쓰지 않음'] }, {
   v: 'V189S',
   d: '2026-11-11',
   items: ['아침 생산 브리핑 팝업과 대시보드 맨 위 브리핑 줄을 없앰']
@@ -4943,6 +4943,7 @@ function App() {
   const [lotFtfrSection, setLotFtfrSection] = useState('TCP');
   const [lotFtfrItem, setLotFtfrItem] = useState('');
   const [lotFtfrFeLine, setLotFtfrFeLine] = useState('UCC');
+  const [lotFtfrUccItems, setLotFtfrUccItems] = useState([]);   // Lot & FTFR › FE › UCC 에서 고른 아이템 (비어 있으면 전체)
   const [lotFtfrFrom, setLotFtfrFrom] = useState('');
   const [lotFtfrTo, setLotFtfrTo] = useState('');
   const [lotFtfrNotes, setLotFtfrNotes] = useState(() => {
@@ -22628,7 +22629,35 @@ function App() {
         }
         return null;
       };
-      const uccLogs = logs.filter(l => norm(l.lineName).includes('ucc'));
+      // 아이템 선택: 고른 아이템의 생산 기록만 집계 (불량·재작업은 생산 기록 id 로 따라옴). 비어 있으면 전체
+      const uccAllLogs = logs.filter(l => norm(l.lineName).includes('ucc'));
+      const uccItemGood = {};
+      const uccDayGoodAll = {};
+      uccAllLogs.forEach(l => {
+        const g = parseFloat(l.goodQuantity) || 0;
+        const it = l.item || '(이름 없음)';
+        uccItemGood[it] = (uccItemGood[it] || 0) + g;
+        const d = (l.productionDate || '').slice(0, 10);
+        uccDayGoodAll[d] = (uccDayGoodAll[d] || 0) + g;
+      });
+      const uccItemList = Object.keys(uccItemGood).sort((a, b) => uccItemGood[b] - uccItemGood[a]);
+      const uccSel = lotFtfrUccItems.filter(it => it in uccItemGood);
+      const uccSelOn = uccSel.length > 0;
+      const uccLogs = uccSelOn ? uccAllLogs.filter(l => uccSel.includes(l.item || '(이름 없음)')) : uccAllLogs;
+      const uccItemBar = uccItemList.length > 1 ? React.createElement("div", {
+        className: "flex flex-wrap items-center gap-1.5 mb-3 text-xs"
+      }, React.createElement("span", {
+        className: "font-bold text-slate-500 mr-1"
+      }, "아이템"), React.createElement("button", {
+        onClick: () => setLotFtfrUccItems([]),
+        className: `px-3 py-1 rounded-lg font-bold transition-colors ${!uccSelOn ? 'bg-slate-800 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}`
+      }, "전체"), uccItemList.map(it => React.createElement("button", {
+        key: it,
+        onClick: () => setLotFtfrUccItems(prev => prev.includes(it) ? prev.filter(x => x !== it) : [...prev, it]),
+        className: `px-3 py-1 rounded-lg font-bold transition-colors ${uccSel.includes(it) ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}`
+      }, it)), uccSelOn && React.createElement("span", {
+        className: "text-slate-400 ml-1"
+      }, "모듈 양품은 그날 UCC 양품 비율로 나눈 값 (전체에서만 입력)")) : null;
       const byDate = {};
       uccLogs.forEach(l => {
         const d = (l.productionDate || '').slice(0, 10);
@@ -22675,7 +22704,9 @@ function App() {
       });
       const sum = (map, cols) => cols.reduce((a, c) => a + (map[c] || 0), 0);
       const uccRows = Object.values(byDate).sort((a, b) => a.date < b.date ? -1 : 1).map(r => {
-        const modGood = parseFloat(lotFtfrNotes[`uccmod|${r.date}`]) || 0;
+        const modRaw = parseFloat(lotFtfrNotes[`uccmod|${r.date}`]) || 0;
+        // 모듈 양품은 날짜별로 한 번만 입력하는 값이라, 아이템을 고르면 그날 UCC 양품 비율만큼만 가져옴
+        const modGood = uccSelOn ? uccDayGoodAll[r.date] > 0 ? Math.round(modRaw * r.good / uccDayGoodAll[r.date]) : 0 : modRaw;
         const modInput = modGood + sum(r.mFin, M_COLS);
         const uccInput = r.good + sum(r.uFin, U_COLS);
         return {
@@ -22719,15 +22750,16 @@ function App() {
         const fr = (n, d) => d > 0 ? n / d : 0;
         const dataRows = uccRows.map(r => [new Date(r.date + 'T00:00:00'), r.modInput, r.modGood, r.mFirst['Leak'] || 0, r.mFirst['Flow'] || 0, r.mFin['Leak'] || 0, r.mFin['Flow'] || 0, r.uccInput, r.good, r.uFirst['Re-Open'] || 0, r.uFirst['Closing Angle'] || 0, r.uFirst['Leak'] || 0, r.uFin['Re-Open'] || 0, r.uFin['Closing Angle'] || 0, r.uFin['Leak'] || 0, lotFtfrNotes[`uccnote|${r.date}`] || '', '', fr(r.mFirst['Leak'] || 0, r.modInput), fr(r.mFirst['Flow'] || 0, r.modInput), fr(r.mFin['Leak'] || 0, r.modInput), fr(r.mFin['Flow'] || 0, r.modInput), fr(r.uFirst['Re-Open'] || 0, r.uccInput), fr(r.uFirst['Closing Angle'] || 0, r.uccInput), fr(r.uFirst['Leak'] || 0, r.uccInput), fr(r.uFin['Re-Open'] || 0, r.uccInput), fr(r.uFin['Closing Angle'] || 0, r.uccInput), fr(r.uFin['Leak'] || 0, r.uccInput)]);
         const ymd = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-        qprmExport('UCC Data', 5, 28, dataRows, `QPRM_UCC_${ymd}.xlsx`);
+        const tag = uccSelOn ? '_' + uccSel.join('+').replace(/[\\/:*?"<>|\s]+/g, '') : '';
+        qprmExport('UCC Data', 5, 28, dataRows, `QPRM_UCC${tag}_${ymd}.xlsx`);
       };
-      return React.createElement("div", null, header, uccRows.length === 0 ? React.createElement("div", {
+      return React.createElement("div", null, header, uccItemBar, uccRows.length === 0 ? React.createElement("div", {
         className: "bg-white rounded-lg border border-slate-200 p-8 text-center text-slate-400"
       }, "UCC 생산 데이터가 없습니다.") : React.createElement("div", {
         className: "bg-white rounded-xl border border-slate-200 overflow-hidden"
       }, React.createElement("div", {
         className: "bg-slate-800 text-white px-4 py-2.5 font-bold flex items-center justify-between"
-      }, React.createElement("span", null, "UCC"), React.createElement("span", {
+      }, React.createElement("span", null, uccSelOn ? "UCC · " + uccSel.join(", ") : "UCC"), React.createElement("span", {
         className: "flex items-center gap-2"
       }, (() => { const __h = window.__lcHidden(lotFtfrNotes, "UCC"); return __h.length && !(window.MFG_USER && window.MFG_USER.isGuest) ? React.createElement("button", { onClick: () => updateLotFtfrNote("__hide|UCC", ""), title: "숨긴 열 다시 보이기 (모두에게 적용): " + __h.join(", "), className: "px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold" }, "↺ 숨긴 열 " + __h.length) : null; })(), React.createElement("button", {
         onClick: exportUccExcel,
@@ -22836,7 +22868,10 @@ function App() {
         className: TD + " font-semibold"
       }, r.modInput.toLocaleString()), React.createElement("td", {
         className: TD + " bg-yellow-50/50"
-      }, React.createElement("input", {
+      }, uccSelOn ? React.createElement("span", {
+        className: "inline-block w-20 px-1.5 py-1 text-xs text-right text-slate-600",
+        title: "아이템을 고른 상태에서는 그날 UCC 양품 비율로 나눈 값입니다. 입력은 «전체»에서"
+      }, r.modGood ? r.modGood.toLocaleString() : '-') : React.createElement("input", {
         type: "number",
         defaultValue: getUccModule(r.date) || '',
         key: 'um-' + r.date + '-' + (getUccModule(r.date) || ''),
